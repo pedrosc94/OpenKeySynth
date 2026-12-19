@@ -225,12 +225,23 @@ assets/icons/     SVG icons embedded in the binary
   precompiled D3D11 shaders in `assets/shaders/` come from GPUI's `gpui_renderer_d3d11` shader sources.
 - **Icons** in `assets/icons/` are based on Google Material Design Icons (Apache-2.0), with project-specific
   additions.
-- The full Apache-2.0 text is in [`licenses/Apache-2.0.txt`](licenses/Apache-2.0.txt), and the complete
-  attribution and dependency-license audit is in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+- The full Apache-2.0 text is in [`licenses/Apache-2.0.txt`](licenses/Apache-2.0.txt), the attribution and
+  dependency-license audit is in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md), and the complete generated
+  dependency notice bundle (all license texts and copyright notices from `Cargo.lock`) is in
+  [`THIRD_PARTY_LICENSES.html`](THIRD_PARTY_LICENSES.html).
 - **Songs:** the 11 built-in pieces are arrangements of public-domain classical and traditional compositions;
   the arrangement data in `src/songs.rs` is original to this project.
 - **Trademarks:** Synthesia is a trademark of Synthesia LLC. OpenKeySynth is independent, not affiliated with or
   endorsed by Synthesia LLC, and contains no Synthesia code, artwork, or other proprietary assets.
 - **Dependencies:** the locked dependency graph contains only permissive licenses and weak file-level copyleft
   (MPL-2.0) crates used unmodified as dependencies; no GPL/AGPL-only dependency is required. See
-  `THIRD_PARTY_NOTICES.md` for the audit table.
+  `THIRD_PARTY_NOTICES.md` for the audit table and `THIRD_PARTY_LICENSES.html` for the full notice bundle.
+- **Distributing binaries:** include `LICENSE`, `THIRD_PARTY_NOTICES.md`, `THIRD_PARTY_LICENSES.html` and
+  `licenses/Apache-2.0.txt` alongside the executable. Regenerate the bundle after dependency changes with:
+
+  ```sh
+  cargo about generate about.hbs --manifest-path Cargo.toml --locked --fail \
+    -o THIRD_PARTY_LICENSES.html
+  ```
+
+  The `cargo-about` configuration and template live in `about.toml` and `about.hbs`.
