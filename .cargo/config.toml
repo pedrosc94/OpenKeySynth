@@ -1,0 +1,9 @@
+# Windows GNU toolchain setup. rust-lld ships with the Rust toolchain, so no external
+# GCC linker path is needed (a MinGW toolchain must still be on PATH for windres/dlltool).
+# If you build with the default MSVC toolchain, this target section is ignored.
+[target.x86_64-pc-windows-gnu]
+linker = "rust-lld"
+
+[env]
+# Precompiled GPUI D3D11 shaders, generated from gpui_renderer_d3d11's shaders.hlsl.
+GPUI_SHADERS_DIR = "assets/shaders"
